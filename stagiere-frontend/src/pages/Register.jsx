@@ -28,7 +28,7 @@ export default function Register() {
       if (!payload.company_id) delete payload.company_id;
       if (!payload.phone) delete payload.phone;
       await register(payload);
-      nav("/");
+      nav("/dashboard");
     } catch (e2) {
       setErr(e2?.response?.data?.message || e2.message || "Inscription impossible");
     } finally {

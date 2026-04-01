@@ -19,7 +19,7 @@ export default function Login() {
     setLoading(true);
     try {
       await login(email, password);
-      nav("/");
+      nav("/dashboard");
     } catch (e2) {
       setErr(e2?.response?.data?.message || e2.message || "Connexion impossible");
     } finally {

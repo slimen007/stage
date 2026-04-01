@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "./auth/ProtectedRoute";
 import AppLayout from "./components/AppLayout";
 
+import LandingPage from "./pages/LandingPage";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
@@ -28,10 +29,11 @@ import CompanyOffersPage from "./pages/supervisor/CompanyOffersPage";
 export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
-      <Route path="/" element={<ProtectedRoute><AppLayout><Dashboard /></AppLayout></ProtectedRoute>} />
+      <Route path="/dashboard" element={<ProtectedRoute><AppLayout><Dashboard /></AppLayout></ProtectedRoute>} />
 
       {/* Admin Routes */}
       <Route path="/admin/users" element={<ProtectedRoute roles={["ADMIN"]}><AppLayout><UsersPage /></AppLayout></ProtectedRoute>} />
@@ -50,7 +52,7 @@ export default function App() {
       <Route path="/company/internships" element={<ProtectedRoute roles={["COMPANY"]}><AppLayout><CompanyInternshipsPage /></AppLayout></ProtectedRoute>} />
       <Route path="/company/evaluations" element={<ProtectedRoute roles={["COMPANY"]}><AppLayout><EvaluationPage /></AppLayout></ProtectedRoute>} />
 
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
   );
 }

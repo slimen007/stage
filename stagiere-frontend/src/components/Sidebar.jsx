@@ -16,7 +16,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import AnalyticsIcon from "@mui/icons-material/Analytics";
 
 const MENU = [
-  { label: "Tableau de bord", path: "/", icon: <DashboardIcon />, roles: ["ADMIN", "COMPANY", "INTERN"] },
+  { label: "Tableau de bord", path: "/dashboard", icon: <DashboardIcon />, roles: ["ADMIN", "COMPANY", "INTERN"] },
   { label: "Utilisateurs", path: "/admin/users", icon: <PeopleIcon />, roles: ["ADMIN"] },
   { label: "Entreprises", path: "/admin/companies", icon: <BusinessIcon />, roles: ["ADMIN"] },
   { label: "Stages", path: "/admin/internships", icon: <AssignmentIcon />, roles: ["ADMIN"] },
